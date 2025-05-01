@@ -147,7 +147,7 @@
       const employeeId = <%= employee.id %>;
 
       // Using fetch to send a PUT request to update the department
-      fetch(`/employees/${employeeId}`, {
+      fetch(`/api/employees/${employeeId}`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
