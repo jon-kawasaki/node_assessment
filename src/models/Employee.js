@@ -1,3 +1,4 @@
+// src/models/Employee.js
 module.exports = (sequelize, DataTypes) => {
     const Employee = sequelize.define('Employee', {
       first_name: {
@@ -22,6 +23,12 @@ module.exports = (sequelize, DataTypes) => {
       Employee.belongsTo(models.Department, {
         foreignKey: 'department_id',
         as: 'department',
+      });
+  
+      // One-to-One relationship between Employee and Address
+      Employee.hasOne(models.Address, {
+        foreignKey: 'employee_id',
+        as: 'address',
       });
     };
   
