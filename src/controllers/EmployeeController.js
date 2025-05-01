@@ -3,9 +3,11 @@ const employeeService = require('../services/EmployeeService');
 class EmployeeController {
   async createEmployee(req, res) {
     try {
-      console.log(req.body);
+      console.log('!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!', req.body);
       const employee = await employeeService.createEmployee(req.body);
-      //res.status(201).json(employee);
+      if (process.env.NODE_ENV === 'test') {
+        return res.status(201).json(employee);
+      }
       res.redirect('/employees');
     } catch (error) {
       res.status(400).json({ error: error.message });

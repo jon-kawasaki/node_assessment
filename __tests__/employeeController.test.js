@@ -1,87 +1,91 @@
-// In your test file
-require('./setup');  // Ensure the setup file runs before tests
+require('dotenv').config();
+process.env.NODE_ENV = 'test';
 
-process.env.NODE_ENV = 'test'; // Set the environment to 'test'
-const request = require('supertest'); // for simulating HTTP requests
-const { sequelize } = require('../src/models'); // Sequelize instance
-const app = require('../src/index'); // Express app
+const request = require('supertest');
+const { sequelize, Department, Address } = require('../src/models');
+const app = require('../src/index');
 
-// Set up the database before tests
 beforeAll(async () => {
-  await sequelize.sync({ force: true }); // Reset the database before running tests
+  await sequelize.sync({ force: true });
+
+  // Seed required data
+  await Department.create({ name: 'Engineering' });
+  await Address.create({
+    street: '123 Main St',
+    city: 'Test City',
+    state: 'TS',
+    country: 'Testland',
+    postal_code: '12345',
+  });
 });
 
-// Clean up the database after tests
 afterAll(async () => {
-  await sequelize.close(); // Close DB connection after tests
+  await sequelize.close();
 });
 
 describe('Employee API', () => {
-  
-  // Test for creating an employee
   it('should create a new employee', async () => {
     const newEmployee = {
       first_name: 'John',
       last_name: 'Doe',
       hire_date: '2022-01-01',
-      department_id: 1, // Assuming you have a department with ID 1
-      address_id: 1,    // Assuming you have an address with ID 1
+      department_name: 'Engineering',
+      address_name: '123 Main St', // assuming `address_name` maps to `street`
       phone: '123-456-7890',
     };
 
     const response = await request(app)
-      .post('/api/employees')  // Assuming this is the endpoint to create employee
+      .post('/api/employees')
       .send(newEmployee)
-      .expect(201); // Status code for created
+      .expect(201); // Created
 
     expect(response.body).toHaveProperty('id');
     expect(response.body.first_name).toBe('John');
     expect(response.body.last_name).toBe('Doe');
   });
 
-  // Test for getting all employees
   it('should return all employees', async () => {
-    const response = await request(app).get('/api/employees').expect(200); // Assuming this is the endpoint to get all employees
-
-    expect(response.body).toBeInstanceOf(Array); // Check if it's an array
-    expect(response.body.length).toBeGreaterThan(0); // Check if there are employees
+    const response = await request(app).get('/api/employees').expect(200);
+    expect(Array.isArray(response.body)).toBe(true);
+    expect(response.body.length).toBeGreaterThan(0);
   });
 
-  // Test for getting an employee by ID
   it('should return an employee by ID', async () => {
-    const employeeId = 1; // Assuming you have an employee with ID 1 in the database
-    const response = await request(app).get(`/api/employees/${employeeId}`).expect(200); // Assuming this is the endpoint to get employee by ID
+    const employeeId = 1;
+    const response = await request(app)
+      .get(`/api/employees/${employeeId}`)
+      .expect(200);
 
     expect(response.body).toHaveProperty('id');
     expect(response.body.id).toBe(employeeId);
   });
 
-  // Test for updating an employee
   it('should update an employee', async () => {
-    const employeeId = 1; // Assuming you have an employee with ID 1
-    const updatedEmployee = {
+    const employeeId = 1;
+    const updatedData = {
       first_name: 'Jane',
-      last_name: 'Doe',
+      last_name: 'Smith',
       phone: '987-654-3210',
     };
 
     const response = await request(app)
-      .put(`/api/employees/${employeeId}`)  // Assuming this is the endpoint for updating employee
-      .send(updatedEmployee)
-      .expect(200); // Expect status code 200 for success
+      .put(`/api/employees/${employeeId}`)
+      .send(updatedData)
+      .expect(200);
 
-    expect(response.body.first_name).toBe(updatedEmployee.first_name);
-    expect(response.body.phone).toBe(updatedEmployee.phone);
+    expect(response.body.first_name).toBe('Jane');
+    expect(response.body.phone).toBe('987-654-3210');
   });
 
-  // Test for deleting an employee
   it('should delete an employee', async () => {
-    const employeeId = 1; // Assuming you have an employee with ID 1
-    const response = await request(app)
-      .delete(`/api/employees/${employeeId}`)  // Assuming this is the endpoint to delete employee
-      .expect(204); // Expect status code 204 for no content (successful deletion)
+    const employeeId = 1;
 
-    // Optionally, check if the employee was deleted by trying to get it again
-    await request(app).get(`/api/employees/${employeeId}`).expect(404); // Should return 404 (not found) after deletion
+    await request(app)
+      .delete(`/api/employees/${employeeId}`)
+      .expect(204); // No Content
+
+    await request(app)
+      .get(`/api/employees/${employeeId}`)
+      .expect(404); // Not Found
   });
 });

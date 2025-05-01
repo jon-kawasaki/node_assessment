@@ -6,7 +6,7 @@ const { Sequelize, DataTypes } = require('sequelize');
 const sequelize = new Sequelize({
     dialect: 'sqlite',
     storage: process.env.NODE_ENV === 'test'
-      ? ':memory:' // In-memory SQLite for testing
+      ? path.resolve(__dirname, '../../employee_test.db') // In-memory SQLite for testing
       : path.resolve(__dirname, '../../employee.db'), // Use actual database for production
   });
 
