@@ -104,10 +104,10 @@
         <strong>Employee Name:</strong> <%= employee.first_name %> <%= employee.last_name %>
       </div>
       <div class="info">
-        <strong>Hire Date:</strong> <%= employee.hireFormatted %>
+        <strong>Hire Date:</strong> <%= employee.hireFormatted %> (<%= employee.durationText %>)
       </div>
       <div class="info">
-        <strong>Employee ID:</strong> <%= employee.durationText %>
+        <strong>Employee ID:</strong> <%= employee.id %>
       </div>
       <div class="info">
         <strong>Department:</strong> <%= employee.Department ? employee.Department.name : '—' %>
