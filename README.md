@@ -100,8 +100,8 @@ EJS files are located in the `views/` directory.
 ### 1. Clone the Repository
 
 ```bash
-git clone <your-repo-url>
-cd your-repo
+git clone https://git.number8.com/Muryllo.Santos/nodejs-assessment.git
+cd nodejs-assessment
 npm install
 ```
 
@@ -110,7 +110,7 @@ npm install
 Create a `.env` file:
 
 ```
-API_KEY=your-secret-key
+API_KEY=d2yAbn5VsmLq1y8zDoOgflRA8mWxkOm33FcG5cU8Y1k=
 ```
 
 ### 3. Setup SQLite Database

@@ -10,8 +10,8 @@
     "type": "git",
     "url": "https://git.number8.com/Muryllo.Santos/nodejs-assessment.git"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["node", "ejs", "express", "dotenv", "sqlite", "sequelize", "jest", "super-test"],
+  "author": "Muryllo Santos",
   "license": "ISC",
   "description": "",
   "dependencies": {
