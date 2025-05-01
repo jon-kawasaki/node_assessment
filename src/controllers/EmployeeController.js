@@ -5,7 +5,8 @@ class EmployeeController {
     try {
       console.log(req.body);
       const employee = await employeeService.createEmployee(req.body);
-      res.status(201).json(employee);
+      //res.status(201).json(employee);
+      res.redirect('/employees');
     } catch (error) {
       res.status(400).json({ error: error.message });
     }
