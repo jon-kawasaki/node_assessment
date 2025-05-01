@@ -1,27 +1,23 @@
 const express = require('express');
 const bodyParser = require('body-parser');
-const cors = require('cors');
-const { sequelize } = require('./models');
-
-const app = express();
-const port = 3000;
-
-app.use(cors());
-app.use(bodyParser.json());
-
-// Import routes
 const employeeRoutes = require('./routes/employeeRoutes');
 const departmentRoutes = require('./routes/departmentRoutes');
 
-// Use routes
-app.use('/api/employees', employeeRoutes);
-app.use('/api/departments', departmentRoutes);
+const app = express();
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
-  
-  // Sync with the database
-  sequelize.sync({ force: false }).then(() => {
-    console.log('Database synced!');
-  });
+// Middleware to parse JSON body
+app.use(bodyParser.json());
+
+// Use the routes
+app.use('/api', employeeRoutes);
+app.use('/api', departmentRoutes);
+
+// Error handling middleware (optional)
+app.use((err, req, res, next) => {
+  res.status(500).json({ error: err.message });
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
