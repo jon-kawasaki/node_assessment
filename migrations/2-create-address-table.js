@@ -27,16 +27,6 @@ module.exports = {
         type: Sequelize.STRING,
         allowNull: false,
       },
-      // Foreign Key - employee_id
-      employee_id: {
-        type: Sequelize.INTEGER,
-        allowNull: false,
-        references: {
-          model: 'Employees', // Reference to the Employee table
-          key: 'id',
-        },
-        onDelete: 'CASCADE', // Delete address if employee is deleted
-      },
       created_at: {
         type: Sequelize.DATE,
         allowNull: false,

@@ -24,6 +24,5 @@ module.exports = {
 
   down: async (queryInterface, Sequelize) => {
     await queryInterface.dropTable('Departments');
-    await queryInterface.removeColumn('Employees', 'department_id');
   },
 };
