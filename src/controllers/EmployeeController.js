@@ -3,6 +3,7 @@ const employeeService = require('../services/EmployeeService');
 class EmployeeController {
   async createEmployee(req, res) {
     try {
+      console.log(req.body);
       const employee = await employeeService.createEmployee(req.body);
       res.status(201).json(employee);
     } catch (error) {

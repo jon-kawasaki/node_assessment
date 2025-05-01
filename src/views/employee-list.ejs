@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Employee List</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 2rem;
+    }
+
+    .employee {
+      border: 1px solid #ccc;
+      margin: 1rem 0;
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .details {
+      flex-grow: 1;
+    }
+
+    .delete-btn {
+      color: red;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1.2rem;
+    }
+
+    #modal {
+      display: none;
+      position: fixed;
+      top: 20%;
+      left: 30%;
+      width: 40%;
+      background: #fff;
+      border: 1px solid #ccc;
+      padding: 2rem;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    #modal input {
+      display: block;
+      margin-bottom: 1rem;
+      width: 100%;
+      padding: 0.5rem;
+    }
+
+    #modal button {
+      margin-right: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Employees</h1>
+  <button onclick="openModal()">New Employee</button>
+
+  <div>
+    <% employees.forEach(emp => { %>
+      <div class="employee">
+        <div class="details">
+          <h2><%= emp.first_name %> <%= emp.last_name %></h2>
+          <p>Department: <%= emp.Department?.name || '—' %></p>
+          <p>Hire Date: <%= emp.hireFormatted %> (<%= emp.durationText %>)</p>
+          <p>Phone: <%= emp.phone %></p>
+          <button onclick="viewDetails(<%= emp.id %>)">View Details</button>
+        </div>
+        <span class="delete-btn" onclick="deleteEmployee(<%= emp.id %>)">X</span>
+      </div>
+    <% }) %>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal">
+    <h3>New Employee</h3>
+    <form method="POST" action="/api/employees">
+        <input name="first_name" required />
+        <input name="last_name" required />
+        <input name="department_name" required placeholder="Department Name" />
+        <input name="address_name" required placeholder="Address Name" />
+        <input name="hire_date" type="date" required />
+        <input name="phone" required />
+        <button type="submit">Create</button>
+      </form>
+      
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('modal').style.display = 'block';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+
+    function deleteEmployee(id) {
+      if (confirm('Are you sure?')) {
+        fetch(`/api/employees/${id}`, {
+          method: 'DELETE'
+        }).then(() => location.reload());
+      }
+    }
+
+    function viewDetails(id) {
+      window.location.href = `/employees/${id}`;
+    }
+  </script>
+</body>
+</html>

@@ -1,16 +1,27 @@
 const express = require('express');
+const path = require('path');
 const bodyParser = require('body-parser');
-const employeeRoutes = require('./routes/employeeRoutes');
-const departmentRoutes = require('./routes/departmentRoutes');
+const employeeApiRoutes = require('./routes/api/employeeRoutes');
+const departmentApiRoutes = require('./routes/api/departmentRoutes');
+const viewRoutes = require('./routes/viewRoutes');
 
 const app = express();
+
+app.use(express.urlencoded({ extended: true }));
+
+// EJS
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
 
 // Middleware to parse JSON body
 app.use(bodyParser.json());
 
-// Use the routes
-app.use('/api', employeeRoutes);
-app.use('/api', departmentRoutes);
+// Use the api routes
+app.use('/api', employeeApiRoutes);
+app.use('/api', departmentApiRoutes);
+
+//Use the view-routes
+app.use('/', viewRoutes);
 
 // Error handling middleware (optional)
 app.use((err, req, res, next) => {

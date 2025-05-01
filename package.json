@@ -15,8 +15,11 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "axios": "^1.9.0",
     "body-parser": "^2.2.0",
     "cors": "^2.8.5",
+    "date-fns": "^4.1.0",
+    "ejs": "^3.1.10",
     "express": "^5.1.0",
     "sequelize": "^6.37.7",
     "sequelize-cli": "^6.6.2",

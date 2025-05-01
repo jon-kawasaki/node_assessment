@@ -3,23 +3,32 @@ const {Employee, Department, Address} = require('../models');
 class EmployeeService {
   // Create a new employee
   async createEmployee(data) {
-    const { first_name, last_name, hire_date, department_id, address_id, phone } = data;
-    const department = await Department.findByPk(department_id);
-    const address = await Address.findByPk(address_id);
-
-    if (!department || !address) {
-      throw new Error('Department or Address not found');
+    const { first_name, last_name, hire_date, department_name, address_name, phone } = data;
+  
+    // Check if the department exists by name
+    let department = await Department.findOne({ where: { name: department_name } });
+    if (!department) {
+      // Create a new department if not found
+      department = await Department.create({ name: department_name });
     }
-
+  
+    // Check if the address exists by name
+    let address = await Address.findOne({ where: { name: address_name } });
+    if (!address) {
+      // Create a new address if not found
+      address = await Address.create({ name: address_name });
+    }
+  
+    // Now, we have the department and address (either existing or newly created)
     return await Employee.create({
       first_name,
       last_name,
       hire_date,
-      department_id,
-      address_id,
+      department_id: department.id,  // Use the department's ID
+      address_id: address.id,        // Use the address's ID
       phone,
     });
-  }
+  }  
 
   // Get all employees
   async getAllEmployees() {
