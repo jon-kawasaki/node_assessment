@@ -1,4 +1,3 @@
-// src/migrations/YYYYMMDDHHMMSS-create-address.js
 module.exports = {
   up: async (queryInterface, Sequelize) => {
     await queryInterface.createTable('Addresses', {
