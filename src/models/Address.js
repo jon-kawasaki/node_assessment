@@ -1,6 +1,11 @@
-// src/models/Address.js
 module.exports = (sequelize, DataTypes) => {
     const Address = sequelize.define('Address', {
+      id: {
+        type: DataTypes.INTEGER,
+        primaryKey: true,
+        autoIncrement: true,
+        allowNull: false,
+      },
       street: {
         type: DataTypes.STRING,
         allowNull: false,
@@ -21,12 +26,25 @@ module.exports = (sequelize, DataTypes) => {
         type: DataTypes.STRING,
         allowNull: false,
       },
+      created_at: {
+        type: DataTypes.DATE,
+        allowNull: false,
+      },
+      updated_at: {
+        type: DataTypes.DATE,
+        allowNull: false,
+      },
+    }, {
+      tableName: 'Addresses',
+      timestamps: false, // since created_at and updated_at are manually handled
+      underscored: true, // for snake_case column names
     });
   
     Address.associate = (models) => {
-      Address.belongsTo(models.Employee, {
-        foreignKey: 'employee_id',
-        as: 'employee',
+      // Associations can be defined here
+      Address.hasOne(models.Employee, {
+        foreignKey: 'address_id',
+        onDelete: 'SET NULL',
       });
     };
   
