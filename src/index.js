@@ -12,9 +12,6 @@ const app = express();
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Apply the authentication middleware to protected routes
-app.use(authenticate);
-
 // EJS
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -23,11 +20,11 @@ app.set('views', path.join(__dirname, 'views'));
 app.use(bodyParser.json());
 
 // Use the api routes
-app.use('/api', employeeApiRoutes);
-app.use('/api', departmentApiRoutes);
+app.use('/api', authenticate, employeeApiRoutes); // apply middleware
+app.use('/api', authenticate, departmentApiRoutes); // apply middleware
 
 //Use the view-routes
-app.use('/', viewRoutes);
+app.use('/', viewRoutes); // don't apply middleware since it's not backend
 
 // Error handling middleware (optional)
 app.use((err, req, res, next) => {

@@ -5,6 +5,10 @@ const axios = require('axios');
 const { format, intervalToDuration, differenceInYears, differenceInMonths, differenceInDays } = require('date-fns');
 const serverUrl = 'http://localhost:3000';
 
+require('dotenv').config(); // If using .env for environment variables
+// Set default headers with API key
+axios.defaults.headers.common['x-api-key'] = process.env.API_KEY; // Remove this code to see middleware behavior
+
 // Function to calculate the duration
 function calculateExperience(hireDate) {
   const currentDate = new Date();
