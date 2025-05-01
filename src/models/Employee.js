@@ -1,4 +1,3 @@
-// src/models/Employee.js
 module.exports = (sequelize, DataTypes) => {
     const Employee = sequelize.define('Employee', {
       first_name: {
