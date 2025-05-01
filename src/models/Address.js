@@ -1,3 +1,4 @@
+// I first designed addresss table in more detail, but I'm gonna just use street to provide simplicity
 module.exports = (sequelize, DataTypes) => {
     const Address = sequelize.define('Address', {
       id: {
@@ -12,27 +13,29 @@ module.exports = (sequelize, DataTypes) => {
       },
       city: {
         type: DataTypes.STRING,
-        allowNull: false,
+        //allowNull: false,
       },
       state: {
         type: DataTypes.STRING,
-        allowNull: false,
+        //allowNull: false,
       },
       postal_code: {
         type: DataTypes.STRING,
-        allowNull: false,
+        //allowNull: false,
       },
       country: {
         type: DataTypes.STRING,
-        allowNull: false,
+        //allowNull: false,
       },
       created_at: {
         type: DataTypes.DATE,
         allowNull: false,
+        defaultValue: sequelize.literal('CURRENT_TIMESTAMP'),
       },
       updated_at: {
         type: DataTypes.DATE,
         allowNull: false,
+        defaultValue: sequelize.literal('CURRENT_TIMESTAMP'),
       },
     }, {
       tableName: 'Addresses',

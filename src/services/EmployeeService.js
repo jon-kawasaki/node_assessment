@@ -13,10 +13,10 @@ class EmployeeService {
     }
   
     // Check if the address exists by name
-    let address = await Address.findOne({ where: { name: address_name } });
+    let address = await Address.findOne({ where: { street: address_name } });
     if (!address) {
       // Create a new address if not found
-      address = await Address.create({ name: address_name });
+      address = await Address.create({ street: address_name });
     }
   
     // Now, we have the department and address (either existing or newly created)
