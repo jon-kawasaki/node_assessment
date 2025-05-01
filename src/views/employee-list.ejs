@@ -198,7 +198,10 @@
     function deleteEmployee(id) {
       if (confirm('Are you sure you want to delete this employee?')) {
         fetch(`/api/employees/${id}`, {
-          method: 'DELETE'
+          method: 'DELETE',
+          headers: {
+            'x-api-key': 'd2yAbn5VsmLq1y8zDoOgflRA8mWxkOm33FcG5cU8Y1k=', // Add the API key here
+          },
         }).then(() => location.reload());
       }
     }
