@@ -20,17 +20,6 @@ module.exports = {
         allowNull: false,
       },
     });
-
-    // Adding a foreign key constraint to the Employee table
-    await queryInterface.addColumn('Employees', 'department_id', {
-      type: Sequelize.INTEGER,
-      allowNull: false,
-      references: {
-        model: 'Departments', // The Department table
-        key: 'id', // The primary key of the Department table
-      },
-      onDelete: 'SET NULL', // In case a department is deleted, set department_id to null for employees
-    });
   },
 
   down: async (queryInterface, Sequelize) => {

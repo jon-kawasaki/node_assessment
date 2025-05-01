@@ -43,13 +43,11 @@ module.exports = {
       },
       created_at: {
         type: Sequelize.DATE,
-        allowNull: false,
-        defaultValue: Sequelize.fn('now'), // Automatically set creation timestamp
+        defaultValue: Sequelize.literal('CURRENT_TIMESTAMP'), // Correct for SQLite
       },
       updated_at: {
         type: Sequelize.DATE,
-        allowNull: false,
-        defaultValue: Sequelize.fn('now'), // Automatically set update timestamp
+        defaultValue: Sequelize.literal('CURRENT_TIMESTAMP'), // Correct for SQLite
       },
     });
   },
