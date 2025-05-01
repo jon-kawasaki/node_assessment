@@ -34,7 +34,7 @@ router.get('/employees', async (req, res) => {
 
       return {
         ...emp,
-        hireFormatted: format(hireDate, 'MMMM d, yyyy'),
+        hireFormatted: format(hireDate, 'MMM d, yyyy'),
         durationText: durationText
       };
     });
