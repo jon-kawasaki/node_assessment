@@ -1,0 +1,14 @@
+{
+  "development": {
+    "dialect": "sqlite",
+    "storage": "./employee.db"
+  },
+  "test": {
+    "dialect": "sqlite",
+    "storage": "./employee_test.db"
+  },
+  "production": {
+    "dialect": "sqlite",
+    "storage": "./employee_prod.db"
+  }
+}
