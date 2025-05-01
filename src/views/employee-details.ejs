@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Details</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 80%;
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 2rem;
+      background-color: #fff;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: #333;
+      text-align: center;
+    }
+
+    .employee-info {
+      margin-bottom: 2rem;
+    }
+
+    .employee-info .info {
+      font-size: 1.2rem;
+      margin: 0.5rem 0;
+    }
+
+    .form-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+    }
+
+    .form-container label {
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-container select,
+    .form-container button {
+      padding: 0.75rem;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .form-container select {
+      background-color: #f9f9f9;
+    }
+
+    .form-container button {
+      background-color: #007BFF;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .form-container button:hover {
+      background-color: #0056b3;
+    }
+
+    .back-btn {
+      padding: 0.75rem 1.5rem;
+      background-color: #28a745;
+      color: white;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 5px;
+      display: inline-block;
+      margin-top: 1rem;
+      transition: background-color 0.3s;
+    }
+
+    .back-btn:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Employee Details</h1>
+    
+    <!-- Employee Information -->
+    <div class="employee-info">
+      <div class="info">
+        <strong>Employee Name:</strong> <%= employee.first_name %> <%= employee.last_name %>
+      </div>
+      <div class="info">
+        <strong>Hire Date:</strong> <%= employee.hireFormatted %>
+      </div>
+      <div class="info">
+        <strong>Employee ID:</strong> <%= employee.durationText %>
+      </div>
+      <div class="info">
+        <strong>Department:</strong> <%= employee.Department ? employee.Department.name : '—' %>
+      </div>
+      <div class="info">
+        <strong>Telephone:</strong> <%= employee.phone %>
+      </div>
+      <div class="info">
+        <strong>Address:</strong> <%= employee.Address ? employee.Address.street : '—' %>
+      </div>
+    </div>
+
+    <!-- Department Update Form -->
+    <div class="form-container">
+      <form id="update-department-form">
+        <label for="department_id">Update Department:</label>
+        <select name="department_id" id="department_id" required>
+          <% employee.departments.forEach(department => { %>
+            <option value="<%= department.id %>" <%= department.id === employee.department_id ? 'selected' : '' %>>
+              <%= department.name %>
+            </option>
+          <% }) %>
+        </select>
+
+        <button type="submit">Update Department</button>
+      </form>
+    </div>
+
+    <a class="back-btn" href="/employees">Back to Employee List</a>
+  </div>
+
+  <script>
+    document.getElementById('update-department-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const departmentId = document.getElementById('department_id').value;
+      const employeeId = <%= employee.id %>;
+
+      // Using fetch to send a PUT request to update the department
+      fetch(`/employees/${employeeId}`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          department_id: departmentId, // Pass the updated department_id in the request body
+        })
+      })
+      .then(response => response.json())
+      .then(data => {
+        if (data) {
+          alert('Department updated successfully!');
+          window.location.reload(); // Reload the page to show updated information
+        }
+      })
+      .catch(error => {
+        console.error('Error updating department:', error);
+        alert('Failed to update department.');
+      });
+    });
+  </script>
+</body>
+</html>

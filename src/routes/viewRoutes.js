@@ -44,4 +44,33 @@ router.get('/employees', async (req, res) => {
   }
 });
 
+// New route to view employee details (Task 4)
+router.get('/employees/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const employeeResponse = await axios.get(`http://localhost:3000/api/employees/${id}`);
+    const employee = employeeResponse.data;
+
+    // Fetching departments to populate the dropdown
+    const departmentResponse = await axios.get('http://localhost:3000/api/departments');
+    const departments = departmentResponse.data;
+
+    // Format hire date for display
+    const hireDate = new Date(employee.hire_date);
+    const experience = calculateExperience(hireDate);
+    const durationText = `${experience.years}y – ${experience.months}m – ${experience.days}d`;
+
+    const employeeDetails = {
+      ...employee,
+      hireFormatted: format(hireDate, 'MMM d, yyyy'),
+      durationText: durationText,
+      departments,
+    };
+
+    res.render('employee-details', { employee: employeeDetails });
+  } catch (err) {
+    res.status(500).send('Failed to load employee details.');
+  }
+});
+
 module.exports = router;
