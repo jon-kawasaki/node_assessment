@@ -3,6 +3,7 @@ const router = express.Router();
 const axios = require('axios');
 
 const { format, intervalToDuration, differenceInYears, differenceInMonths, differenceInDays } = require('date-fns');
+const serverUrl = 'http://localhost:3000';
 
 // Function to calculate the duration
 function calculateExperience(hireDate) {
@@ -22,7 +23,7 @@ function calculateExperience(hireDate) {
 
 router.get('/employees', async (req, res) => {
   try {
-    const response = await axios.get('http://localhost:3000/api/employees'); // Adjust port if needed
+    const response = await axios.get(`${serverUrl}/api/employees`); // Adjust port if needed
     const employees = response.data;
     const formatted = employees.map(emp => {
       const hireDate = new Date(emp.hire_date);
@@ -48,11 +49,11 @@ router.get('/employees', async (req, res) => {
 router.get('/employees/:id', async (req, res) => {
   const { id } = req.params;
   try {
-    const employeeResponse = await axios.get(`http://localhost:3000/api/employees/${id}`);
+    const employeeResponse = await axios.get(`${serverUrl}/api/employees/${id}`);
     const employee = employeeResponse.data;
 
     // Fetching departments to populate the dropdown
-    const departmentResponse = await axios.get('http://localhost:3000/api/departments');
+    const departmentResponse = await axios.get(`${serverUrl}/api/departments`);
     const departments = departmentResponse.data;
 
     // Format hire date for display
